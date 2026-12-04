@@ -204,87 +204,147 @@ function rS(){const s=S.session;
  const isActive=!!(s&&(s.phase==='warmup'||s.phase==='work'));
  $('#ad').hidden=!s||isActive;
  const wlCard=$('#wl')&&$('#wl').closest('.c');if(wlCard)wlCard.hidden=isActive;
- $('#fr').innerHTML=(!s||isActive)?'':(()=>{const a=s.ex.flatMap(x=>x.sets),ready=a.filter(t=>num(t.reps)>0).length,v=a.filter(t=>num(t.reps)>0).reduce((m,t)=>m+(num(t.weight)>0?num(t.weight)*num(t.reps):0),0);return`<div class="row" style="margin:6px 0 0;gap:8px"><span class="mut" style="flex:1">${s.ex.length} bài · ${ready} set${v?' · '+Math.round(v).toLocaleString('vi-VN')+' kg':''}</span><button class="btn s" data-a="cancelgp" style="flex:none">Huỷ nhóm</button><button class="btn" data-a="fsave" style="flex:none">Lưu buổi tập</button></div>`})();
+ $('#fr').innerHTML=(!s||isActive)?'':(()=>{const a=s.ex.flatMap(x=>x.sets),ready=a.filter(t=>num(t.reps)>0).length,v=a.filter(t=>num(t.reps)>0).reduce((m,t)=>m+(num(t.weight)>0?num(t.weight)*num(t.reps):0),0);return`<div class="row" style="margin:6px 0 0;gap:8px"><span class="mut" style="flex:1">${s.ex.length} bài · ${ready} set${v?' · '+Math.round(v).toLocaleString('vi-VN')+' kg':''}</span><button class="btn s" data-a="cancelgp" style="flex:none">Huỷ nhóm</button>${s.ex.length?'<button class="btn" data-a="fsave" style="flex:none">Lưu buổi tập</button>':''}</div>`})();
  $('#wo-gp-hdr').innerHTML=!s?(LF?`<div class="row" style="background:var(--gb);border-radius:10px;padding:8px 10px"><span>Đã lưu <b>${esc(LF.name)}</b></span><button class="lnk" data-a="reopen" data-id="${esc(LF.id)}">✎ Chỉnh sửa lại</button></div>`:'')+`<div class="g2"><div><label>Tên nhóm bài tập</label><input id="gn" list="gl-names" placeholder="VD: Ngực – Tay sau"></div><div><label>Ngày</label><input id="wd" type="date" value="${T}"></div></div><button class="btn" data-a="mkgp" style="width:100%;margin-top:10px">Tạo nhóm bài tập</button>`:s.edit?`<div class="g2"><div><label>Tên nhóm</label><input id="gn" list="gl-names" value="${esc(s.name)}"></div><div><label>Ngày</label><input id="wd" type="date" value="${s.date}"></div></div><button class="btn s" data-a="rngp" style="margin-top:8px">Xong</button>`:`<div class="row" style="margin-bottom:4px"><div><div style="font-size:19px;font-weight:700;letter-spacing:-.01em">${esc(s.name||'Nhóm chưa đặt tên')}</div><div class="mut">${fl(s.date)} · ${s.ex.length} bài</div></div><button class="lnk" data-a="rngp">Đổi tên</button></div>`
-    +`<div class="ses-bar"><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="wu-clk" id="wu-clock">🔥 Khởi động ${fmtT(getWuSec())}</span><span class="ses-clk" id="ses-clock">⏱ Tập ${fmtT(getSesSec())}</span></div><div style="display:flex;gap:6px;flex-wrap:wrap">${s.phase==='warmup'?`<button type="button" class="btn s" data-a="sesendwu" style="min-height:34px;padding:5px 10px;font-size:12.5px;border-color:var(--w);color:var(--w)">⏹ Kết thúc khởi động</button><button type="button" class="btn" data-a="sesgo" style="min-height:34px;padding:5px 12px;font-size:12.5px">▶ Bắt đầu</button>`:s.phase==='work'?`<button type="button" class="btn s" data-a="sespause" style="min-height:34px;padding:5px 10px;font-size:12.5px">⏸ Tạm dừng</button><button type="button" class="btn s" data-a="sesend" style="min-height:34px;padding:5px 10px;font-size:12.5px;border-color:var(--r);color:var(--r)">⏹ Kết thúc</button>`:`<button type="button" class="btn s" data-a="seswu" style="min-height:34px;padding:5px 12px;font-size:12.5px;border-color:var(--w);color:var(--w)">🔥 Khởi động</button><button type="button" class="btn" data-a="sesgo" style="min-height:34px;padding:5px 12px;font-size:12.5px">▶ ${s.phase==='paused'?'Tiếp tục':'Bắt đầu'}</button>`}</div></div><div class="ses-bar" style="margin-top:6px;padding:6px 10px"><span class="mut" style="font-size:12px">⏱ Nghỉ giữa set:</span><div class="rt-chips">${[30,60,90,120].map(v=>`<button type="button" class="${RT.sec===v?'on':''}" data-a="rtset" data-v="${v}">${v}s</button>`).join('')}</div></div>`;
+    +(s.ex.length?`<div class="ses-bar"><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="wu-clk" id="wu-clock">🔥 Khởi động ${fmtT(getWuSec())}</span><span class="ses-clk" id="ses-clock">⏱ Tập ${fmtT(getSesSec())}</span></div><div style="display:flex;gap:6px;flex-wrap:wrap">${s.phase==='warmup'?`<button type="button" class="btn s" data-a="sesendwu" style="min-height:34px;padding:5px 10px;font-size:12.5px;border-color:var(--w);color:var(--w)">⏹ Kết thúc khởi động</button><button type="button" class="btn" data-a="sesgo" style="min-height:34px;padding:5px 12px;font-size:12.5px">▶ Bắt đầu</button>`:s.phase==='work'?`<button type="button" class="btn s" data-a="sespause" style="min-height:34px;padding:5px 10px;font-size:12.5px">⏸ Tạm dừng</button><button type="button" class="btn s" data-a="sesend" style="min-height:34px;padding:5px 10px;font-size:12.5px;border-color:var(--r);color:var(--r)">⏹ Kết thúc</button>`:`<button type="button" class="btn s" data-a="seswu" style="min-height:34px;padding:5px 12px;font-size:12.5px;border-color:var(--w);color:var(--w)">🔥 Khởi động</button><button type="button" class="btn" data-a="sesgo" style="min-height:34px;padding:5px 12px;font-size:12.5px">▶ ${s.phase==='paused'?'Tiếp tục':'Bắt đầu'}</button>`}</div></div><div class="ses-bar" style="margin-top:6px;padding:6px 10px"><span class="mut" style="font-size:12px">⏱ Nghỉ giữa set:</span><div class="rt-chips">${[30,60,90,120].map(v=>`<button type="button" class="${RT.sec===v?'on':''}" data-a="rtset" data-v="${v}">${v}s</button>`).join('')}</div></div>`:'');
  const swapBox=(x,i,j)=>{const t=x.sets[j];if(!t.sw)return'';return`<div class="row" style="gap:4px;margin:3px 0 6px"><input data-sw-in="${i}-${j}" placeholder="Gõ tên bài mới..." style="flex:1;min-height:36px;font-size:13px"><button type="button" class="btn" data-a="doswap" data-e="${i}" data-s="${j}" style="min-height:36px;padding:4px 10px;font-size:12.5px;flex:none">Lưu</button><button type="button" class="x" data-a="cswap" data-e="${i}" data-s="${j}">×</button></div>`};
- const rowHtml=(x,i,j,showNm,lbl)=>{const t=x.sets[j],nm=t.name||x.name||'',repOnly=isRepOnly(nm),opts=[...new Set([...S.exercises,nm])],numLbl=lbl||(repOnly?'Set '+(j+1):(j+1));return(showNm?`<div style="margin:2px 0"><select class="ex-sel" data-sw-direct="1" data-e="${i}" data-s="${j}" aria-label="Đổi bài tập">${opts.map(n=>`<option value="${esc(n)}"${n===nm?' selected':''}>${esc(n)}</option>`).join('')}<option value="__NEW__">+ Nhập bài mới...</option></select></div>`:'')+swapBox(x,i,j)+`<div class="sr ss${repOnly?' nokg':''}${t.done?' dn':''}"><span class="mut">${numLbl}</span>${repOnly?'':`<input data-e="${i}" data-s="${j}" data-f="weight" type="number" inputmode="decimal" placeholder="kg" value="${t.weight}" aria-label="Tạ">`}<input data-e="${i}" data-s="${j}" data-f="reps" type="number" inputmode="numeric" placeholder="${repOnly?'Số lần':'rep'}" value="${t.reps}" aria-label="${repOnly?'Số lần':'Rep'}"><button class="ok" data-a="tick" data-e="${i}" data-s="${j}" aria-label="Lưu set" aria-pressed="${!!t.done}">✓</button><button class="x" data-a="rset" data-e="${i}" data-s="${j}" aria-label="Bỏ set">×</button></div>`};
+ const rowHtml=(x,i,j,showNm,lbl)=>{const t=x.sets[j],nm=t.name||x.name||'',repOnly=isRepOnly(nm),opts=[...new Set([...S.exercises,nm])],numLbl=lbl||(repOnly?'Set '+(j+1):(j+1));return(showNm?`<div style="margin:2px 0"><select class="ex-sel" data-sw-direct="1" data-e="${i}" data-s="${j}" aria-label="Đổi bài tập">${opts.map(n=>`<option value="${esc(n)}"${n===nm?' selected':''}>${esc(n)}</option>`).join('')}<option value="__NEW__">+ Nhập bài mới...</option></select></div>`:'')+swapBox(x,i,j)+`<div class="sr ss nob${repOnly?' nokg':''}${t.done?' dn':''}"><span class="mut">${numLbl}</span>${repOnly?'':`<input data-e="${i}" data-s="${j}" data-f="weight" type="number" inputmode="decimal" placeholder="kg" value="${t.weight}" aria-label="Tạ">`}<input data-e="${i}" data-s="${j}" data-f="reps" type="number" inputmode="numeric" placeholder="${repOnly?'Số lần':'rep'}" value="${t.reps}" aria-label="${repOnly?'Số lần':'Rep'}"><button class="x" data-a="rset" data-e="${i}" data-s="${j}" aria-label="Bỏ set">×</button></div>`};
  let ssHtml='';
+ /* 3 chế độ hiển thị: warm = chỉ khởi động · work = chỉ set chính · plan = chuẩn bị (idle/tạm dừng/xong khởi động) */
+ const mode=s?(s.phase==='warmup'?'warm':(s.phase==='work'?'work':'plan')):'plan';
+ const gTxt=g=>{g=g||{};const a=num(g.sets),r=num(g.reps),w=num(g.weight);return(a||r||w)?`${a||'?'}×${r||'?'}${w?' · '+w+'kg':''}`:''};
+ const goalBox=(ex,idx,showName)=>{const g=ex.supGoal||(ex.supGoal={sets:'',reps:'',weight:''}),rOnly=isRepOnly(ex.name),gt=gTxt(g);return`<details class="goal-d" data-ge="${idx}"${ex.go?' open':''}><summary><span>🎯 <b>Mục tiêu${showName?' '+esc(ex.name):''}</b></span><span class="mut goal-sum">${gt||'Chưa đặt'}</span></summary><div class="goal-body">${cmpBadge(ex.name,g,s.date,s.gid)}<div class="sg-row"><div><label>Số set</label><input type="number" min="1" inputmode="numeric" placeholder="10" value="${g.sets||''}" data-sg-e="${idx}" data-sg-f="sets"></div><div><label>${rOnly?'Số lần':'Rep/set'}</label><input type="number" min="1" inputmode="numeric" placeholder="10" value="${g.reps||''}" data-sg-e="${idx}" data-sg-f="reps"></div><div><label>${rOnly?'(không tạ)':'Tạ (kg)'}</label><input type="number" step="0.5" inputmode="decimal" placeholder="${rOnly?'—':'kg'}" ${rOnly?'disabled':''} value="${rOnly?'':(g.weight||'')}" data-sg-e="${idx}" data-sg-f="weight"></div><button type="button" class="btn s" data-a="applysg" data-e="${idx}" style="min-height:32px;padding:4px 9px;font-size:11.5px">Lưu & Tạo</button></div></div></details>`};
+ const goalLine=(ex,showName)=>{const t=gTxt(ex.supGoal);return t?`<div class="goal-line">🎯 ${showName?esc(ex.name)+': ':'Mục tiêu: '}<b>${t}</b></div>`:''};
+ const swapGoalHint=(ex,st)=>{const nm=st.name;if(!nm||nm===ex.name)return'';const c=getCfg(nm),pv=getPrevEx(nm,s.date,s.gid);const p1=c&&c.reps?`Mục tiêu ${esc(nm)}: ${c.sets||'?'}×${c.reps}${!isRepOnly(nm)&&c.weight?' · '+c.weight+'kg':''}`:'';const p2=pv?`Hôm trước: ${isRepOnly(nm)?pv.maxR+' lần':pv.maxW+'kg·'+pv.maxR+' rep'}`:'';return(p1||p2)?`<div class="cmp-line" style="margin:1px 0 3px">${[p1,p2].filter(Boolean).join(' · ')}</div>`:''};
+ const wuIdx=ex=>ex.sets.reduce((a,t,q)=>(t&&t.done&&t.wu?a.concat(q):a),[]);
+ const finBtn=(head,j,allDone,title,wuBlk)=>{
+  if(allDone)return wuBlk?'':`<button type="button" class="fin-set done" data-a="tickblk" data-e="${head}" data-s="${j}">✓ Đã lưu · bấm để sửa lại</button>`;
+  if(mode!=='work')return'';
+  return`<button type="button" class="fin-set" data-a="tickblk" data-e="${head}" data-s="${j}">✓ Kết thúc ${title}</button>`};
+ /* Chế độ KHỞI ĐỘNG: chỉ hiện các set khởi động đã xong + 1 hàng nhập set khởi động kế tiếp */
+ const warmBody=(grp,head)=>{
+  const multi=grp.length>1,cols=grp.map(o=>wuIdx(o.ex)),n=Math.max(0,...cols.map(c=>c.length));
+  let h='';
+  for(let w=0;w<n;w++){
+   const parts=grp.map((o,gi)=>{const q=cols[gi][w],t=q!=null?o.ex.sets[q]:null;if(!t)return'';const nm=o.ex.name,txt=isRepOnly(nm)?`${num(t.reps)} lần`:`${num(t.weight)}kg × ${num(t.reps)}`;return`<div class="${multi?'ex-fr f'+(gi%3):''}"><div class="wu-ln">${multi?'<span>'+esc(nm)+'</span>':'<span></span>'}<b>${txt}</b></div></div>`}).join('');
+   const sec=Math.max(0,...grp.map((o,gi)=>{const q=cols[gi][w];return q!=null?num(o.ex.sets[q].sec):0})),q0=cols[0][w];
+   h+=`<div class="set-blk wu"><div class="row" style="margin:0 0 3px"><div class="sup-lbl" style="margin:0">Khởi động ${w+1}</div><span style="display:flex;gap:4px;align-items:center">${sec>0?`<span class="p b" style="margin:0;font-size:10px">⏱ ${fmtT(sec)}</span>`:''}<span class="p w" style="margin:0;font-size:10px">✓ XONG</span><button type="button" class="x" data-a="delwu" data-e="${head}" data-w="${w}" aria-label="Xoá set khởi động">×</button></span></div>${parts}${(RT.run&&RT.headIdx===head&&q0!=null&&RT.setIdx===q0)?inlineRtHtml('Khởi động '+(w+1)):''}</div>`;
+  }
+  const nxt=n+1;
+  h+=`<div class="set-blk"><div class="sup-lbl" style="margin:0 0 3px">Khởi động ${nxt}</div>`+grp.map((o,gi)=>{const ex=o.ex,d=ex.wd||(ex.wd={weight:'',reps:''}),rO=isRepOnly(ex.name);return`<div class="${multi?'ex-fr f'+(gi%3):''}">`+(multi?`<div class="wu-ln"><span>${esc(ex.name)}</span></div>`:'')+`<div class="sr ss wd${rO?' nokg':''}"><span class="mut">KĐ${nxt}</span>${rO?'':`<input type="number" inputmode="decimal" placeholder="kg" value="${d.weight||''}" data-wd-e="${o.idx}" data-wd-f="weight" aria-label="Tạ khởi động">`}<input type="number" inputmode="numeric" placeholder="${rO?'Số lần':'rep'}" value="${d.reps||''}" data-wd-e="${o.idx}" data-wd-f="reps" aria-label="Rep khởi động"></div></div>`}).join('')+`<button type="button" class="fin-set wu" data-a="wutick" data-e="${head}">🔥 Kết thúc set khởi động ${nxt}</button></div>`;
+  return h};
  if(s&&s.ex.length){
-  const hideGoals=(s.phase==='warmup'||s.phase==='work');
+  if(mode==='plan')ssHtml+=`<div class="hint">${s.phase==='paused'?'Đang tạm dừng · chỉ hiện những set bạn đã kết thúc. Bấm ▶ Tiếp tục để làm tiếp các set còn lại.':'Mở “🎯 Mục tiêu” ở mỗi bài để đặt mục tiêu, rồi bấm 🔥 Khởi động hoặc ▶ Bắt đầu để ghi từng set.'}</div>`;
   for(let i=0;i<s.ex.length;i++){
    const x=s.ex[i];
-   const goalRowHtml=(ex,idx)=>{const g=ex.supGoal||(ex.supGoal={sets:'',reps:'',weight:''}),rOnly=isRepOnly(ex.name);return`<div style="padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.03);border:1px dashed var(--line);margin:5px 0"><div style="font-size:11.5px;font-weight:700;color:var(--ac);margin-bottom:3px">Mục tiêu ${esc(ex.name)}</div>${cmpBadge(ex.name,g,s.date,s.gid)}<div class="sg-row"><div><label>Số set</label><input type="number" min="1" inputmode="numeric" placeholder="10" value="${g.sets||''}" data-sg-e="${idx}" data-sg-f="sets"></div><div><label>${rOnly?'Số lần':'Rep/set'}</label><input type="number" min="1" inputmode="numeric" placeholder="10" value="${g.reps||''}" data-sg-e="${idx}" data-sg-f="reps"></div><div><label>${rOnly?'(không tạ)':'Tạ (kg)'}</label><input type="number" step="0.5" inputmode="decimal" placeholder="${rOnly?'—':'kg'}" ${rOnly?'disabled':''} value="${rOnly?'':(g.weight||'')}" data-sg-e="${idx}" data-sg-f="weight"></div><button type="button" class="btn s" data-a="applysg" data-e="${idx}" style="min-height:32px;padding:4px 9px;font-size:11.5px">Lưu & Tạo</button></div></div>`};
-   const swapGoalHint=(ex,st)=>{const nm=st.name;if(!nm||nm===ex.name)return'';const c=getCfg(nm),pv=getPrevEx(nm,s.date,s.gid);const p1=c&&c.reps?`Mục tiêu ${esc(nm)}: ${c.sets||'?'}×${c.reps}${!isRepOnly(nm)&&c.weight?' · '+c.weight+'kg':''}`:'';const p2=pv?`Hôm trước: ${isRepOnly(nm)?pv.maxR+' lần':pv.maxW+'kg·'+pv.maxR+' rep'}`:'';return(p1||p2)?`<div class="cmp-line" style="margin:1px 0 3px">${[p1,p2].filter(Boolean).join(' · ')}</div>`:''};
    if(x.pair&&i+1<s.ex.length){
     let end=i;while(end+1<s.ex.length&&s.ex[end].pair)end++;
     const grp=[];for(let k=i;k<=end;k++){const ex=s.ex[k];ex.supGoal=ex.supGoal||{sets:'',reps:'',weight:''};grp.push({ex,idx:k,g:ex.supGoal})}
     const tSets=Math.max(0,...grp.map(o=>num(o.g.sets))),mx=Math.max(0,...grp.map(o=>o.ex.sets.length));
-    let pairs='',passCnt=0,wuNo=0,mainNo=0,firstActiveSeen=false;
-    for(let j=0;j<mx;j++){
+    let body='',passCnt=0,wuNo=0,mainNo=0,wuCnt=0,firstActiveSeen=false,pendSeen=false,hid=0;
+    const hidePendG=s.phase==='paused'&&grp.some(o=>o.ex.sets.some(t=>t.done));
+    if(mode==='warm'){body=warmBody(grp,i)}
+    else for(let j=0;j<mx;j++){
      const sts=grp.map(o=>o.ex.sets[j]);
-     const anyWu=sts.some(st=>st&&st.wu),anyMainDone=sts.some(st=>st&&st.done&&!st.wu),anyDone=sts.some(st=>st&&st.done);
-     const bothWu=anyWu&&!anyMainDone;
-     const isPendingWu=!bothWu&&!anyDone&&s.phase==='warmup';
-     const isWuSet=bothWu||isPendingWu;
-     if(isWuSet)wuNo++;else mainNo++;
+     const wuBlk=sts.some(Boolean)&&sts.every(st=>!st||(st.done&&st.wu));
+     if(wuBlk&&mode==='work'){wuCnt++;continue}
+     const anyDone=sts.some(st=>st&&st.done),allDone=sts.every(st=>!st||st.done);
+     if(hidePendG&&!anyDone){hid++;continue}
+     if(mode==='work'&&!wuBlk){if(!allDone&&pendSeen)continue;if(!allDone)pendSeen=true}
+     if(wuBlk)wuNo++;else mainNo++;
      const hasGoal=grp.some((o,gi)=>{const st=sts[gi];const tr=st&&st.name&&st.name!==o.ex.name?num((getCfg(st.name)||{}).reps):num(o.g.reps);return tr>0});
      const allOk=grp.every((o,gi)=>{const st=sts[gi];if(!st)return true;const tr=st.name&&st.name!==o.ex.name?num((getCfg(st.name)||{}).reps):num(o.g.reps);return st.done&&!st.wu&&(!tr||num(st.reps)>=tr)});
      let cls='';
-     if(bothWu){cls=' wu'}
+     if(wuBlk){cls=' wu'}
      else if(hasGoal&&(anyDone||x.supDone)){if(allOk){cls=' pass';passCnt++}else cls=' fail'}
      else if(anyDone&&sts.every(st=>!st||(st.done&&!st.wu))){cls=' pass';passCnt++}
      const setSec=Math.max(0,...sts.map(st=>num(st&&st.sec)));
-     const isLive=(!anyDone&&!firstActiveSeen&&s.phase&&s.phase!=='idle'&&s.phase!=='paused'&&!RT.run);
+     const isLive=(mode==='work'&&!anyDone&&!firstActiveSeen&&!RT.run);
      if(!anyDone&&!firstActiveSeen)firstActiveSeen=true;
      const timeBadge=setSec>0?`<span class="p b" style="margin:0;font-size:10px">⏱ ${fmtT(setSec)}</span>`:(isLive?`<span class="p b live-set-clk" style="margin:0;font-size:10px">⏱ ${fmtT(getCurSetSec())}</span>`:'');
      const statusBadge=cls===' wu'?'<span class="p w" style="margin:0;font-size:10px">🔥 KHỞI ĐỘNG</span>':cls===' pass'?'<span class="p g" style="margin:0;font-size:10px">✓ ĐẠT</span>':cls===' fail'?'<span class="p" style="margin:0;font-size:10px;background:var(--rb);color:var(--r)">✗ CHƯA ĐẠT</span>':'';
-     const titleTxt=isWuSet?`Khởi động ${wuNo}`:`Set ${mainNo}`;
-     const rowLbl=isWuSet?`KĐ${wuNo}`:String(mainNo);
-     pairs+=`<div class="set-blk${cls}"><div class="row" style="margin:0 0 3px"><div class="sup-lbl" style="margin:0">${titleTxt}</div><span style="display:flex;gap:4px;align-items:center">${timeBadge}${statusBadge}</span></div>`;
-     grp.forEach((o,gi)=>{const st=sts[gi];if(st)pairs+=rowHtml(o.ex,o.idx,j,true,isRepOnly(st.name||o.ex.name)?titleTxt:rowLbl)+swapGoalHint(o.ex,st)});
-     if(RT.run&&RT.headIdx===i&&RT.setIdx===j)pairs+=inlineRtHtml(titleTxt);
-     pairs+=`</div>`;
+     const titleTxt=wuBlk?`Khởi động ${wuNo}`:`Set ${mainNo}`;
+     const rowLbl=wuBlk?`KĐ${wuNo}`:String(mainNo);
+     body+=`<div class="set-blk${cls}"><div class="row" style="margin:0 0 3px"><div class="sup-lbl" style="margin:0">${titleTxt}</div><span style="display:flex;gap:4px;align-items:center">${timeBadge}${statusBadge}</span></div>`;
+     grp.forEach((o,gi)=>{const st=sts[gi];if(st)body+=`<div class="ex-fr f${gi%3}">`+rowHtml(o.ex,o.idx,j,true,isRepOnly(st.name||o.ex.name)?titleTxt:rowLbl)+swapGoalHint(o.ex,st)+`</div>`});
+     body+=finBtn(i,j,allDone,titleTxt,wuBlk);
+     if(RT.run&&RT.headIdx===i&&RT.setIdx===j)body+=inlineRtHtml(titleTxt);
+     body+=`</div>`;
     }
-    const supDone=x.supDone,goalProg=tSets>0?` · ${passCnt}/${tSets} đạt`:'',canAddMore=end+1<s.ex.length;
-    ssHtml+=`<details class="xs sup" data-e="${i}"${x.o===false?'':' open'}><summary><span><span class="p g" style="margin-right:5px">${supDone?'✓ Xong Superset':'Superset '+grp.length+' bài'}</span><b>${grp.map(o=>esc(o.ex.name)).join(' + ')}</b> <span class="mut">${goalProg}</span></span><span style="display:flex;align-items:center;gap:4px"><button type="button" class="lnk" data-a="unpair" data-e="${i}" style="font-size:12px">Tách</button><button class="x" data-a="rex" data-e="${i}" aria-label="Bỏ bài">×</button></span></summary><div style="padding:0 10px 8px">${hideGoals?'':grp.map(o=>goalRowHtml(o.ex,o.idx)).join('')}${pairs}<div class="row" style="margin:6px 0 0;gap:8px;flex-wrap:wrap"><button type="button" class="lnk" data-a="asetpair" data-e="${i}">+ Set nhóm</button>${canAddMore?`<button type="button" class="lnk" data-a="pairmore" data-e="${end}">+ Ghép thêm (${s.ex.length-1-end} bài)</button>`:''}<button type="button" class="btn s" data-a="endsup" data-e="${i}" style="min-height:34px;padding:5px 10px;font-size:12px">Kết thúc Superset →</button></div></div></details>`;
+    const supDone=x.supDone,canAddMore=end+1<s.ex.length;
+    const info=mode==='warm'?`🔥 ${Math.max(0,...grp.map(o=>wuIdx(o.ex).length))} set khởi động`:((tSets>0?`${passCnt}/${tSets} đạt`:'')+(wuCnt?` · 🔥 ${wuCnt} KĐ`:'')+(hid?` · ${hid} set chưa làm (ẩn)`:''));
+    const top=mode==='plan'?grp.map(o=>goalBox(o.ex,o.idx,true)).join(''):(mode==='work'?grp.map(o=>goalLine(o.ex,true)).join(''):'');
+    const foot=mode==='warm'?'':`<div class="row" style="margin:6px 0 0;gap:8px;flex-wrap:wrap">${hidePendG?'':`<button type="button" class="lnk" data-a="asetpair" data-e="${i}">+ Set nhóm</button>`}${canAddMore?`<button type="button" class="lnk" data-a="pairmore" data-e="${end}">+ Ghép thêm (${s.ex.length-1-end} bài)</button>`:''}<button type="button" class="btn s" data-a="endsup" data-e="${i}" style="min-height:34px;padding:5px 10px;font-size:12px">Kết thúc Superset →</button></div>`;
+    ssHtml+=`<details class="xs sup" data-e="${i}"${x.o===false?'':' open'}><summary><span><span class="p g" style="margin-right:5px">${supDone?'✓ Xong Superset':'Superset '+grp.length+' bài'}</span><b>${grp.map(o=>esc(o.ex.name)).join(' + ')}</b> <span class="mut">${info}</span></span><span style="display:flex;align-items:center;gap:4px"><button type="button" class="lnk" data-a="unpair" data-e="${i}" style="font-size:12px">Tách</button><button class="x" data-a="rex" data-e="${i}" aria-label="Bỏ bài">×</button></span></summary><div style="padding:0 10px 8px">${top}${body}${foot}</div></details>`;
     i=end;
    }else{
     const sg=x.supGoal||(x.supGoal={sets:'',reps:'',weight:''}),tSets=num(sg.sets),tReps=num(sg.reps);
-    let passCnt=0,setsHtml='',wuNo=0,mainNo=0,firstActiveSeen=false;
-    x.sets.forEach((t,j)=>{
-     const isWuSet=(t.done&&t.wu)||(!t.done&&s.phase==='warmup');
-     if(isWuSet)wuNo++;else mainNo++;
+    let passCnt=0,setsHtml='',wuNo=0,mainNo=0,wuCnt=0,firstActiveSeen=false,hid=0;
+    const hidePend=s.phase==='paused'&&x.sets.some(t=>t.done);
+    if(mode==='warm'){setsHtml=warmBody([{ex:x,idx:i,g:sg}],i)}
+    else x.sets.forEach((t,j)=>{
+     const isWu=!!(t.done&&t.wu);
+     if(isWu&&mode==='work'){wuCnt++;return}
+     if(hidePend&&!t.done){hid++;return}
+     if(mode==='work'&&!t.done&&firstActiveSeen)return;
+     if(isWu)wuNo++;else mainNo++;
      const tr=t.name&&t.name!==x.name?num((getCfg(t.name)||{}).reps):tReps;
      let cls='';
-     if(t.done&&t.wu){cls=' wu'}
+     if(isWu){cls=' wu'}
      else if(tr>0&&t.done){if(num(t.reps)>=tr){cls=' pass';passCnt++}else cls=' fail'}
      else if(t.done){cls=' pass';passCnt++}
-     const isLive=(!t.done&&!firstActiveSeen&&s.phase&&s.phase!=='idle'&&s.phase!=='paused'&&!RT.run);
+     const isLive=(mode==='work'&&!t.done&&!firstActiveSeen&&!RT.run);
      if(!t.done&&!firstActiveSeen)firstActiveSeen=true;
      const timeBadge=num(t.sec)>0?`<span class="p b" style="margin:0;font-size:10px">⏱ ${fmtT(t.sec)}</span>`:(isLive?`<span class="p b live-set-clk" style="margin:0;font-size:10px">⏱ ${fmtT(getCurSetSec())}</span>`:'');
      const badge=cls===' wu'?'<span class="p w" style="margin:0;font-size:10px">🔥 KHỞI ĐỘNG</span>':cls===' pass'?'<span class="p g" style="margin:0;font-size:10px">✓ ĐẠT</span>':cls===' fail'?'<span class="p" style="margin:0;font-size:10px;background:var(--rb);color:var(--r)">✗ CHƯA ĐẠT</span>':'';
-     const titleTxt=isWuSet?`Khởi động ${wuNo}`:`Set ${mainNo}`;
-     const rowLbl=isWuSet?`KĐ${wuNo}`:(isRepOnly(t.name||x.name)?`Set ${mainNo}`:String(mainNo));
-     setsHtml+=`<div class="set-blk${cls}">${(timeBadge||badge)?`<div style="display:flex;justify-content:flex-end;gap:4px;margin-bottom:2px">${timeBadge}${badge}</div>`:''}${rowHtml(x,i,j,true,rowLbl)}${swapGoalHint(x,t)}${(RT.run&&RT.headIdx===i&&RT.setIdx===j)?inlineRtHtml(titleTxt):''}</div>`;
+     const titleTxt=isWu?`Khởi động ${wuNo}`:`Set ${mainNo}`;
+     const rowLbl=isWu?`KĐ${wuNo}`:(isRepOnly(t.name||x.name)?`Set ${mainNo}`:String(mainNo));
+     setsHtml+=`<div class="set-blk${cls}">${(timeBadge||badge)?`<div style="display:flex;justify-content:flex-end;gap:4px;margin-bottom:2px">${timeBadge}${badge}</div>`:''}${rowHtml(x,i,j,true,rowLbl)}${swapGoalHint(x,t)}${finBtn(i,j,!!t.done,titleTxt,isWu)}${(RT.run&&RT.headIdx===i&&RT.setIdx===j)?inlineRtHtml(titleTxt):''}</div>`;
     });
-    const dn=x.sets.filter(t=>t.done&&!t.wu).length,canPair=i+1<s.ex.length;
-    const goalProg=tSets>0?` · Đạt ${passCnt}/${tSets}`:'';
-    ssHtml+=`<details class="xs" data-e="${i}"${x.o===false?'':' open'}><summary><span><b>${esc(x.name)}</b> <span class="mut">${dn}/${x.sets.length} set${goalProg}</span></span><span style="display:flex;align-items:center;gap:4px">${canPair?`<button type="button" class="lnk" data-a="pair" data-e="${i}" style="font-size:12px">Ghép Superset (${s.ex.length-i} bài)</button>`:''}<button class="x" data-a="rex" data-e="${i}" aria-label="Bỏ bài">×</button></span></summary><div style="padding:0 10px 8px">${hideGoals?'':goalRowHtml(x,i)}${setsHtml}<button class="lnk" data-a="aset" data-e="${i}">+ Set</button></div></details>`;
+    const dn=x.sets.filter(t=>t.done&&!t.wu).length,mainTotal=x.sets.filter(t=>!(t.done&&t.wu)).length,canPair=i+1<s.ex.length;
+    const info=mode==='warm'?`🔥 ${wuIdx(x).length} set khởi động`:((hidePend?`${dn} set đã làm`:`${dn}/${mainTotal} set`)+(tSets>0?` · Đạt ${passCnt}/${tSets}`:'')+(wuCnt?` · 🔥 ${wuCnt} KĐ`:'')+(hid?` · ${hid} set chưa làm (ẩn)`:''));
+    const top=mode==='plan'?goalBox(x,i,false):(mode==='work'?goalLine(x,false):'');
+    ssHtml+=`<details class="xs" data-e="${i}"${x.o===false?'':' open'}><summary><span><b>${esc(x.name)}</b> <span class="mut">${info}</span></span><span style="display:flex;align-items:center;gap:4px">${canPair?`<button type="button" class="lnk" data-a="pair" data-e="${i}" style="font-size:12px">Ghép Superset (${s.ex.length-i} bài)</button>`:''}<button class="x" data-a="rex" data-e="${i}" aria-label="Bỏ bài">×</button></span></summary><div style="padding:0 10px 8px">${top}${setsHtml}${(mode==='warm'||hidePend)?'':`<button class="lnk" data-a="aset" data-e="${i}">+ Set</button>`}</div></details>`;
    }
   }
  }else if(s){ssHtml='<div class="mut">Nhóm chưa có bài nào. Mở thanh “Thêm bài tập” bên dưới.</div>'}
  $('#ss').innerHTML=ssHtml;
  rTimer();}
+let wfdVal='',wCalOpen=false,wCalYM=T.slice(0,7);
+function rWCal(){
+ const box=$('#wcal'),btn=$('#wcal-btn');if(!box)return;
+ if(btn)btn.textContent=wfdVal?'📅 '+fd(wfdVal):'📅 Lịch';
+ if($('#wfd-clr'))$('#wfd-clr').hidden=!wfdVal;
+ box.hidden=!wCalOpen;if(!wCalOpen)return;
+ const[y,m]=wCalYM.split('-').map(Number);
+ const first=new Date(y,m-1,1),daysInM=new Date(y,m,0).getDate();
+ const startWd=(first.getDay()+6)%7; // Mon=0..Sun=6
+ const hasSet=new Set(S.workouts.map(w=>w.date));
+ const wds=['T2','T3','T4','T5','T6','T7','CN'];
+ let cells=wds.map(d=>`<div class="cal-wd">${d}</div>`).join('');
+ for(let i=0;i<startWd;i++)cells+='<div></div>';
+ for(let d=1;d<=daysInM;d++){
+  const ds=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+  const cls=['cal-day',hasSet.has(ds)?'has':'',wfdVal===ds?'on':'',ds===T?'tod':''].filter(Boolean).join(' ');
+  cells+=`<button type="button" class="${cls}" data-cal-d="${ds}">${d}</button>`;
+ }
+ box.innerHTML=`<div class="cal"><div class="cal-hdr"><button type="button" data-cal-nav="-1">‹</button><b>Tháng ${m}/${y}</b><button type="button" data-cal-nav="1">›</button></div><div class="cal-grid">${cells}</div></div>`;
+}
 function rWo(){
- const q=$('#wq').value.trim().toLowerCase(),fdVal=$('#wfd')?$('#wfd').value:'',all=[...S.workouts].sort((a,b)=>b.date.localeCompare(a.date)),gs={};
- if($('#wfd-clr'))$('#wfd-clr').hidden=!fdVal;
+ rWCal();
+ const q=$('#wq').value.trim().toLowerCase(),fdVal=wfdVal,all=[...S.workouts].sort((a,b)=>b.date.localeCompare(a.date)),gs={};
  all.forEach(w=>{const k=w.gid||w.id;(gs[k]=gs[k]||{id:k,date:w.date,name:w.group||'',ex:[]}).ex.push(w)});
  const l=Object.values(gs).filter(g=>(!fdVal||g.date===fdVal)&&(!q||g.name.toLowerCase().includes(q)||g.ex.some(w=>w.name.toLowerCase().includes(q))));
  $('#ws').textContent=l.length+' nhóm · '+new Set(all.map(w=>w.date)).size+' ngày';
  $('#wl-names').innerHTML=[...new Set(S.workouts.map(w=>w.name))].map(n=>`<option value="${esc(n)}">`).join('');
- let o='',last='';
- l.forEach((g,n)=>{if(g.date!==last){last=g.date;o+=`<div class="dh">${fl(g.date)}</div>`}
+ const byDate={};
+ l.forEach(g=>{(byDate[g.date]=byDate[g.date]||[]).push(g)});
+ const dates=Object.keys(byDate).sort((a,b)=>b.localeCompare(a));
+ let o='';
+ dates.forEach(dt=>{
+  const dgs=byDate[dt],dv=dgs.reduce((a,g)=>a+g.ex.reduce((b,w)=>b+vol(w),0),0),ds=dgs.reduce((a,g)=>a+g.ex.reduce((b,w)=>b+sets(w).length,0),0);
+  let dayHtml='';
+  dgs.forEach((g,n)=>{
   const v=g.ex.reduce((a,w)=>a+vol(w),0),wu=Math.max(0,...g.ex.map(w=>num(w.warmupSec))),dur=Math.max(0,...g.ex.map(w=>num(w.durationSec))),t=g.name||(g.ex.length>1?'Buổi tập':g.ex[0].name);
   let itemsHtml='';
   for(let k=0;k<g.ex.length;k++){
@@ -293,7 +353,7 @@ function rWo(){
     let end=k;while(end+1<g.ex.length&&g.ex[end].pair)end++;
     const grp=g.ex.slice(k,end+1),allSets=grp.map(ex=>sets(ex));
     const tSets=Math.max(0,...grp.map(ex=>num((ex.supGoal||{}).sets))),tReps=num((w.supGoal||{}).reps);
-    const mx=Math.max(tSets,...allSets.map(s=>s.length)),pv=grp.reduce((a,ex)=>a+vol(ex),0),pr=grp.reduce((a,ex)=>a+reps(ex),0);
+    const mx=Math.max(0,...allSets.map(s=>s.length)),pv=grp.reduce((a,ex)=>a+vol(ex),0),pr=grp.reduce((a,ex)=>a+reps(ex),0);
     const fmtOne=(ex,st)=>{const nm=st.name||ex.name||'';const isR=isRepOnly(nm);return esc(nm)+' '+(isR?st.reps+' lần':num(st.weight)+'kg · '+st.reps+' rep')};
     let setLines=[],passCnt=0,wuNo=0,mainNo=0;
     for(let j=0;j<mx;j++){
@@ -314,13 +374,13 @@ function rWo(){
      const lbl=isWu?`🔥 Khởi động ${wuNo}`:`Set ${mainNo}`;
      setLines.push(`<span class="log-set${cls}">${lbl}${secTxt}: ${parts.length?parts.join(' + '):'Chưa tập'}</span>`);
     }
-    const goalTag=(tSets||tReps)?` <span class="p ${tSets&&passCnt>=tSets?'g':'b'}" style="font-size:10.5px;padding:1px 7px">Mục tiêu ${tSets||mx}×${tReps||'?'} · Đạt ${passCnt}</span>`:'';
+    const goalTag=(tSets||tReps)?` <span class="p ${tSets&&passCnt>=tSets?'g':'b'}" style="font-size:10.5px;padding:1px 7px">Mục tiêu ${tSets||mx}×${tReps||'?'} · Đạt ${passCnt}/${tSets||mx}</span>`:'';
     itemsHtml+=`<div class="it"><div class="l" style="width:100%"><b>${grp.map(ex=>esc(ex.name)).join(' + ')} <span class="p g" style="font-size:10.5px;padding:1px 7px">Superset ${grp.length} bài</span>${goalTag}</b>${setLines.join('')}</div><span class="mut" style="flex:none">${pv?pv.toLocaleString('vi-VN')+' kg':pr+' rep'}</span></div>`;
     k=end;
    }else{
     const sg=w.supGoal||{},tSets=num(sg.sets),tReps=num(sg.reps);
     if(tSets>0||tReps>0){
-     const s1=sets(w),mx=Math.max(s1.length,tSets),isR=isRepOnly(w.name);
+     const s1=sets(w),mx=s1.length,isR=isRepOnly(w.name);
      let lines=[],passCnt=0,wuNo=0,mainNo=0;
      for(let j=0;j<mx;j++){
       const a=s1[j],isWu=a&&a.wu;
@@ -332,13 +392,15 @@ function rWo(){
       const cls=isWu?'fail" style="background:var(--wb);color:var(--w);border-left-color:var(--w)':(ok?'pass':'fail');
       lines.push(`<span class="log-set ${cls}">${isWu?'🔥 Khởi động '+wuNo:'Set '+mainNo}${secTxt}: ${txt}</span>`);
      }
-     itemsHtml+=`<div class="it"><div class="l" style="width:100%"><b>${esc(w.name)} <span class="p ${tSets&&passCnt>=tSets?'g':'b'}" style="font-size:10.5px;padding:1px 7px">Mục tiêu ${tSets||mx}×${tReps||'?'} · Đạt ${passCnt}</span></b>${lines.join('')}</div><span class="mut" style="flex:none">${vol(w)?vol(w).toLocaleString('vi-VN')+' kg':reps(w)+' lần'}</span></div>`;
+     itemsHtml+=`<div class="it"><div class="l" style="width:100%"><b>${esc(w.name)} <span class="p ${tSets&&passCnt>=tSets?'g':'b'}" style="font-size:10.5px;padding:1px 7px">Mục tiêu ${tSets||mx}×${tReps||'?'} · Đạt ${passCnt}/${tSets||mx}</span></b>${lines.join('')}</div><span class="mut" style="flex:none">${vol(w)?vol(w).toLocaleString('vi-VN')+' kg':reps(w)+' lần'}</span></div>`;
     }else{
      itemsHtml+=wi(w,0);
     }
    }
   }
-  o+=`<details class="gp"${n==0?' open':''}><summary><span><b>${esc(t)}</b> <span class="mut">${g.ex.length} bài · ${g.ex.reduce((a,w)=>a+sets(w).length,0)} set${v?' · '+v.toLocaleString('vi-VN')+' kg':''}${wu?' · 🔥 Khởi động '+fmtT(wu):''}${dur?' · ⏱ Tập '+fmtT(dur):''}</span></span><span style="display:flex;align-items:center;gap:6px"><button type="button" class="lnk" data-a="reopen" data-id="${esc(g.id)}" style="font-size:12px">Chỉnh sửa</button><button class="x" data-a="delgp" data-id="${esc(g.id)}" aria-label="Xoá nhóm">×</button></span></summary>${itemsHtml}<button class="lnk" data-a="reopen" data-id="${esc(g.id)}" style="padding-left:10px;margin-bottom:6px">✎ Chỉnh sửa / Thêm bài</button></details>`});
+  dayHtml+=`<details class="gp"><summary><span><b>${esc(t)}</b> <span class="mut">${g.ex.length} bài · ${g.ex.reduce((a,w)=>a+sets(w).length,0)} set${v?' · '+v.toLocaleString('vi-VN')+' kg':''}${wu?' · 🔥 Khởi động '+fmtT(wu):''}${dur?' · ⏱ Tập '+fmtT(dur):''}</span></span><span style="display:flex;align-items:center;gap:6px"><button type="button" class="lnk" data-a="reopen" data-id="${esc(g.id)}" style="font-size:12px">Chỉnh sửa</button><button class="x" data-a="delgp" data-id="${esc(g.id)}" aria-label="Xoá nhóm">×</button></span></summary>${itemsHtml}<button class="lnk" data-a="reopen" data-id="${esc(g.id)}" style="padding-left:10px;margin-bottom:6px">✎ Chỉnh sửa / Thêm bài</button></details>`});
+  o+=`<details class="dh-gp"${fdVal===dt?' open':''}><summary><span style="flex:1"><b>📅 ${fl(dt)}</b> <span class="mut">${dgs.length} nhóm · ${ds} set${dv?' · '+dv.toLocaleString('vi-VN')+' kg':''}</span></span></summary><div class="dh-body">${dayHtml}</div></details>`;
+ });
  $('#wl').innerHTML=o||'<div class="mut">Không có bài tập phù hợp.</div>'}
 let RT={sec:60,left:0,run:false,iv:null,exIdx:null,headIdx:null,setIdx:null};
 const inlineRtHtml=(lbl)=>`<div class="rt run inline-rt" style="margin:6px 0 2px"><div><div class="mut" style="font-size:11px">Đang nghỉ sau ${lbl}…</div><div class="rt-time">${fmtT(RT.left)}</div></div><div style="display:flex;gap:6px"><button type="button" class="btn s" data-a="rtplus" style="min-height:34px;padding:5px 10px;font-size:12.5px">+15s</button><button type="button" class="btn s" data-a="rtstop" style="min-height:34px;padding:5px 10px;font-size:12.5px">Bỏ qua</button></div></div>`;
@@ -361,6 +423,7 @@ function advanceNextSet(){
  let idx=RT.exIdx!=null&&s.ex[RT.exIdx]?RT.exIdx:0;
  while(idx>0&&s.ex[idx-1]&&s.ex[idx-1].pair)idx--;
  const x=s.ex[idx];if(!x)return;
+ if(s.phase==='warmup'){const wi=$(`#ss input[data-wd-e="${idx}"][data-wd-f="reps"]`);if(wi){wi.focus();wi.select&&wi.select()}toast('Khởi động tiếp · '+x.name);return}
  let targetSetIdx=x.sets.findIndex(t=>!t.done);
  if(targetSetIdx<0){
   let end=idx;while(end+1<s.ex.length&&s.ex[end].pair)end++;
@@ -393,6 +456,11 @@ function rTimer(){
  $$('.inline-rt .rt-time').forEach(el=>{el.textContent=fmtT(RT.left)});
  const box=$('#rt-box');if(box)box.innerHTML='';
 }
+/* Chốt buổi tập: nếu đã dùng đồng hồ/bấm Kết thúc set thì CHỈ giữ set đã kết thúc (bỏ set điền sẵn từ mục tiêu).
+   Nếu nhập tay hoàn toàn (không bấm gì) thì giữ cách cũ: set nào có rep thì lưu. */
+const isFlow=(exs,s)=>!!(s&&s.timed)||exs.some(x=>x.sets.some(t=>t.done));
+const savableCnt=(exs,s)=>exs.reduce((n,x)=>n+x.sets.filter(t=>t.done&&num(t.reps)>0).length,0);
+const settleSets=(exs,s)=>{exs.forEach(x=>{x.sets=x.sets.filter(t=>t.done)})};
 function SA(a,b,ev){const d=b.dataset,i=+d.e,j=+d.s;
  if(a==='rex'||a==='delgp'||a==='reopen')ev.preventDefault();
  if(a==='pickex'||a==='addex'){const nm=a==='pickex'?S.exercises[+d.i]:$('#wn').value.trim();if(!nm)return toast('Nhập tên bài tập'),1;if(a==='addex'){if(!S.exercises.some(x=>x.toLowerCase()===nm.toLowerCase())){S.exercises.push(nm);rExDd();toast('Đã lưu bài “'+nm+'” vào danh sách')}$('#wn').value='';}const isRope=/nhảy\s*dây/i.test(nm),cfg=getCfg(nm),cnt=cfg&&num(cfg.sets)>0?Math.min(30,num(cfg.sets)):1;const initSets=Array.from({length:cnt},()=>({weight:isRepOnly(nm)?'':(cfg&&cfg.weight?cfg.weight:''),reps:cfg&&cfg.reps?cfg.reps:(isRope?200:''),done:false}));ses().ex.push({name:nm,supGoal:cfg?{sets:cfg.sets,reps:cfg.reps,weight:cfg.weight}:{sets:'',reps:'',weight:''},sets:initSets});const dd=$('#ex-dd-wrap .exdd');if(dd)dd.open=false;save();rS();return 1}
@@ -404,10 +472,10 @@ if(a==='delex'){ev.stopPropagation();const nm=S.exercises[+d.i];S.exercises.spli
  if(a==='rngp'){const s=S.session;if(s.edit){s.name=$('#gn').value.trim();s.date=$('#wd').value||T;s.edit=false;sync()}else s.edit=true;R();return 1}
  if(a==='aset'){const x=S.session.ex[i],l=x.sets[x.sets.length-1]||{};x.sets.push({weight:l.weight||'',reps:l.reps||'',done:false});save();rS();return 1}
  if(a==='rset'){const x=S.session.ex[i];x.sets.splice(j,1);if(!x.sets.length)x.sets.push({weight:'',reps:'',done:false});sync();R();return 1}
- if(a==='rex'){const s=S.session;if(i>0&&s.ex[i-1]&&s.ex[i-1].pair&&!s.ex[i].pair)s.ex[i-1].pair=false;s.ex.splice(i,1);sync();R();return 1}
- if(a==='seswu'){const s=S.session;if(s){if(s.phase==='work'&&s.wkStart){s.wkAcc=(s.wkAcc||0)+Math.floor((Date.now()-s.wkStart)/1000);s.wkStart=0}s.phase='warmup';s.wuStart=Date.now();s.setStart=Date.now();save();rS();toast('Bắt đầu tính giờ Khởi động')}return 1}
+ if(a==='rex'){const s=S.session;if(i>0&&s.ex[i-1]&&s.ex[i-1].pair&&!s.ex[i].pair)s.ex[i-1].pair=false;s.ex.splice(i,1);if(!s.ex.length){stopTimer(false);Object.assign(s,{phase:'idle',wuAcc:0,wuStart:0,wkAcc:0,wkStart:0,setStart:0});delete s.timed}sync();R();return 1}
+ if(a==='seswu'){const s=S.session;if(s){if(s.phase==='work'&&s.wkStart){s.wkAcc=(s.wkAcc||0)+Math.floor((Date.now()-s.wkStart)/1000);s.wkStart=0}s.phase='warmup';s.timed=true;s.wuStart=Date.now();s.setStart=Date.now();save();rS();toast('Bắt đầu tính giờ Khởi động')}return 1}
  if(a==='sesendwu'){const s=S.session;if(s){if(s.phase==='warmup'&&s.wuStart){s.wuAcc=(s.wuAcc||0)+Math.floor((Date.now()-s.wuStart)/1000);s.wuStart=0}s.phase='wu_done';s.setStart=0;save();rS();toast('Đã kết thúc khởi động! Bấm ▶ Bắt đầu để vào set chính')}return 1}
- if(a==='sesgo'){stopTimer(false);const s=S.session;if(s){if(s.phase==='warmup'&&s.wuStart){s.wuAcc=(s.wuAcc||0)+Math.floor((Date.now()-s.wuStart)/1000);s.wuStart=0}s.phase='work';s.wkStart=Date.now();s.setStart=Date.now();for(let k=0;k<s.ex.length;k++){if(s.ex[k].pair&&k+1<s.ex.length){let end=k;while(end+1<s.ex.length&&s.ex[end].pair)end++;const grp=s.ex.slice(k,end+1);const need=Math.max(1,...grp.map(ex=>ex.sets.filter(t=>!t.done).length));grp.forEach(ex=>{while(ex.sets.filter(t=>!t.done).length<need){const lx=ex.sets[ex.sets.length-1]||{};ex.sets.push({weight:isRepOnly(ex.name)?'':(lx.weight||''),reps:lx.reps||'',done:false})}});k=end}}save();rS();toast('Bắt đầu tính giờ Tập chính!')}return 1}
+ if(a==='sesgo'){stopTimer(false);const s=S.session;if(s){if(s.phase==='warmup'&&s.wuStart){s.wuAcc=(s.wuAcc||0)+Math.floor((Date.now()-s.wuStart)/1000);s.wuStart=0}s.phase='work';s.timed=true;s.wkStart=Date.now();s.setStart=Date.now();for(let k=0;k<s.ex.length;k++){if(s.ex[k].pair&&k+1<s.ex.length){let end=k;while(end+1<s.ex.length&&s.ex[end].pair)end++;const grp=s.ex.slice(k,end+1);const need=Math.max(1,...grp.map(ex=>ex.sets.filter(t=>!t.done).length));grp.forEach(ex=>{while(ex.sets.filter(t=>!t.done).length<need){const lx=ex.sets[ex.sets.length-1]||{};ex.sets.push({weight:isRepOnly(ex.name)?'':(lx.weight||''),reps:lx.reps||'',done:false})}});k=end}}save();rS();toast('Bắt đầu tính giờ Tập chính!')}return 1}
  if(a==='sespause'||a==='sesend'){if(a==='sesend')stopTimer(false);const s=S.session;if(s){if(s.phase==='warmup'&&s.wuStart){s.wuAcc=(s.wuAcc||0)+Math.floor((Date.now()-s.wuStart)/1000);s.wuStart=0}if(s.phase==='work'&&s.wkStart){s.wkAcc=(s.wkAcc||0)+Math.floor((Date.now()-s.wkStart)/1000);s.wkStart=0}s.phase='paused';save();rS();toast(a==='sesend'?'Đã kết thúc tập! Bạn có thể thêm bài hoặc Lưu buổi tập':'Đã tạm dừng đồng hồ')}return 1}
  if(a==='rtset'){RT.sec=+d.v;try{localStorage.setItem('gym_rest_sec',String(RT.sec))}catch(e){}if(RT.run)startTimer(RT.sec);else rS();return 1}
  if(a==='rtgo'){startTimer(RT.sec);return 1}
@@ -426,13 +494,15 @@ if(a==='delex'){ev.stopPropagation();const nm=S.exercises[+d.i];S.exercises.spli
   rS();toast('Đã đổi Set '+(j+1)+' sang “'+newName+'”');return 1
  }
  if(a==='endsup'){
-  ev.preventDefault();stopTimer(false);
+  ev.preventDefault();
   const s=S.session;
+  {let e2=i;while(e2+1<s.ex.length&&s.ex[e2].pair)e2++;const g2=s.ex.slice(i,e2+1);if(isFlow(g2,s)&&!g2.some(x=>x.sets.some(t=>t.done&&!t.wu)))return toast('Chưa kết thúc set chính nào trong superset này'),1}
+  stopTimer(false);
   if(s.phase==='warmup'&&s.wuStart){s.wuAcc=(s.wuAcc||0)+Math.floor((Date.now()-s.wuStart)/1000);s.wuStart=0}
   if(s.phase==='work'&&s.wkStart){s.wkAcc=(s.wkAcc||0)+Math.floor((Date.now()-s.wkStart)/1000);s.wkStart=0}
   s.phase='paused';
   let end=i;while(end+1<s.ex.length&&s.ex[end].pair)end++;
-  for(let k=i;k<=end;k++){s.ex[k].sets.forEach(t=>{if(num(t.reps)>0)t.done=true})}
+  settleSets(s.ex.slice(i,end+1),s);
   s.ex[i].supDone=true;s.ex[i].o=false;sync();R();
   const ad=$('#ad');if(ad){ad.open=true;ad.scrollIntoView({behavior:'smooth',block:'nearest'})}
   toast('Đã hoàn thành Superset! Bạn có thể chọn bài/nhóm cơ tiếp theo');return 1
@@ -477,21 +547,69 @@ if(a==='delex'){ev.stopPropagation();const nm=S.exercises[+d.i];S.exercises.spli
    ex.sets.forEach(t=>{if(!t.done){if(!rO&&g.weight&&!t.weight)t.weight=g.weight;if(g.reps&&!t.reps)t.reps=g.reps}});
    while(ex.sets.filter(t=>!t.wu).length<cnt){const l=ex.sets[ex.sets.length-1]||{};ex.sets.push({weight:rO?'':(g.weight||l.weight||''),reps:g.reps||l.reps||'',done:false})}
   });
-  save();rS();toast('Đã lưu cấu hình & tạo đủ '+cnt+' set'+(grp.length>1?' cho Superset '+grp.length+' bài':' cho “'+x.name+'”'));return 1
+  grp.forEach(ex=>{ex.go=false});save();rS();toast('Đã lưu cấu hình & tạo đủ '+cnt+' set'+(grp.length>1?' cho Superset '+grp.length+' bài':' cho “'+x.name+'”'));return 1
  }
  if(a==='asetpair'){
   const s=S.session;let end=i;while(end+1<s.ex.length&&s.ex[end].pair)end++;
   for(let k=i;k<=end;k++){const ex=s.ex[k],lx=ex.sets[ex.sets.length-1]||{};ex.sets.push({weight:isRepOnly(ex.name)?'':(lx.weight||''),reps:lx.reps||'',done:false})}
   save();rS();return 1
  }
- if(a==='tick'){const s=S.session,x=s.ex[i],t=x.sets[j];if(!t.done&&!(num(t.reps)>0))return toast('Nhập số rep trước'),1;t.done=!t.done;if(t.done){t.wu=(s.phase!=='work');if(s.setStart){t.sec=Math.max(1,Math.floor((Date.now()-s.setStart)/1000));s.setStart=Date.now()}else if(!t.sec){t.sec=0}}else{delete t.wu;delete t.sec}sync();R();if(t.done){let hd=i;while(hd>0&&s.ex[hd-1]&&s.ex[hd-1].pair)hd--;startTimer(RT.sec,hd,j);toast((t.wu?'🔥 Set khởi động ':'Đã lưu set ')+(j+1)+' · Nghỉ '+RT.sec+'s')}else toast('Đã bỏ lưu set '+(j+1));return 1}
+ if(a==='tickblk'){
+  const s=S.session;if(!s)return 1;
+  let end=i;while(end+1<s.ex.length&&s.ex[end].pair)end++;
+  const sts=[];for(let k=i;k<=end;k++){const t=s.ex[k]&&s.ex[k].sets[j];if(t)sts.push({k,t})}
+  if(!sts.length)return 1;
+  if(sts.every(o=>o.t.done)){
+   sts.forEach(o=>{o.t.done=false;delete o.t.wu;delete o.t.sec});
+   stopTimer(false);sync();R();toast('Đã mở lại set để sửa');return 1
+  }
+  const miss=sts.find(o=>!o.t.done&&!(num(o.t.reps)>0));
+  if(miss)return toast('Nhập số rep cho “'+(miss.t.name||s.ex[miss.k].name)+'” trước'),1;
+  const sec=s.setStart?Math.max(1,Math.floor((Date.now()-s.setStart)/1000)):0;
+  const setNo=s.ex[i].sets.slice(0,j+1).filter(t=>!(t.done&&t.wu)).length;
+  sts.forEach(o=>{if(!o.t.done){o.t.done=true;delete o.t.wu;if(sec)o.t.sec=sec}});
+  s.setStart=Date.now();
+  sync();R();
+  startTimer(RT.sec,i,j);
+  toast('✓ Đã lưu Set '+setNo+' · Nghỉ '+RT.sec+'s');return 1
+ }
+ if(a==='wutick'){
+  const s=S.session;if(!s)return 1;
+  let end=i;while(end+1<s.ex.length&&s.ex[end].pair)end++;
+  const grp=s.ex.slice(i,end+1);
+  const miss=grp.find(ex=>!(num((ex.wd||{}).reps)>0));
+  if(miss)return toast('Nhập số rep khởi động'+(grp.length>1?' cho “'+miss.name+'”':'')),1;
+  const sec=s.setStart?Math.max(1,Math.floor((Date.now()-s.setStart)/1000)):0;
+  s.setStart=Date.now();
+  let at=0;
+  grp.forEach((ex,gi)=>{
+   const dd=ex.wd||{},rO=isRepOnly(ex.name);
+   let p=0;ex.sets.forEach((t,q)=>{if(t.done&&t.wu)p=q+1});
+   ex.sets.splice(p,0,{weight:rO?'':(dd.weight||''),reps:dd.reps,done:true,wu:true,...(sec?{sec}:{})});
+   ex.wd={weight:rO?'':(dd.weight||''),reps:dd.reps};
+   if(gi===0)at=p;
+  });
+  sync();R();
+  startTimer(RT.sec,i,at);
+  toast('🔥 Đã lưu set khởi động · Nghỉ '+RT.sec+'s');return 1
+ }
+ if(a==='delwu'){
+  const s=S.session,w=+d.w;if(!s)return 1;
+  let end=i;while(end+1<s.ex.length&&s.ex[end].pair)end++;
+  for(let k=i;k<=end;k++){
+   const ex=s.ex[k],ids=ex.sets.reduce((r,t,q)=>(t.done&&t.wu?r.concat(q):r),[]);
+   if(ids[w]!=null)ex.sets.splice(ids[w],1);
+   if(!ex.sets.length)ex.sets.push({weight:'',reps:'',done:false});
+  }
+  stopTimer(false);sync();R();toast('Đã xoá set khởi động');return 1
+ }
  if(a==='fin'){const s=S.session;if(!s||!s.ex.some(x=>x.sets.some(t=>num(t.reps)>0)))return toast('Chưa có set nào để lưu'),1;s.fin=true;R();return 1}
  if(a==='fcan'){S.session.fin=false;R();return 1}
  if(a==='cancelgp'){stopTimer(false);if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Chắc chắn huỷ?';setTimeout(()=>{if(b){b.dataset.arm='';b.textContent='Huỷ nhóm'}},2500);return 1}const gid=S.session&&S.session.gid;if(gid)S.workouts=S.workouts.filter(w=>w.gid!==gid);S.session=null;save();R();toast('Đã huỷ nhóm đang nhập');return 1}
- if(a==='fsave'){stopTimer(false);const s=S.session;if(!s||!s.ex.some(x=>x.sets.some(t=>num(t.reps)>0)))return toast('Hãy thêm bài và nhập số rep trước khi lưu'),1;s.ex.forEach(x=>x.sets.forEach(t=>{if(num(t.reps)>0)t.done=true}));sync();LF={id:s.gid,name:s.name||'Nhóm chưa đặt tên'};S.session=null;save();R();toast('Đã lưu nhóm “'+LF.name+'”');return 1}
+ if(a==='fsave'){stopTimer(false);const s=S.session;if(!s||!s.ex.some(x=>x.sets.some(t=>num(t.reps)>0)))return toast('Hãy thêm bài và nhập số rep trước khi lưu'),1;if(savableCnt(s.ex,s)===0)return toast('Chưa có set nào được ghi — bấm ▶ Bắt đầu rồi “✓ Kết thúc Set” cho từng set trước khi lưu'),1;settleSets(s.ex,s);sync();LF={id:s.gid,name:s.name||'Nhóm chưa đặt tên'};S.session=null;save();R();toast('Đã lưu nhóm “'+LF.name+'”');return 1}
  if(a==='delgp'){if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Xoá?';setTimeout(()=>{b.dataset.arm='';b.textContent='×'},2500);return 1}S.workouts=S.workouts.filter(w=>(w.gid||w.id)!==d.id);if(S.session&&S.session.gid===d.id)S.session=null;save();R();toast('Đã xoá nhóm');return 1}}
-$('#ss').addEventListener('input',e=>{const d=e.target.dataset;if(d.sgE!=null){const x=S.session.ex[+d.sgE];if(x){x.supGoal=x.supGoal||{};x.supGoal[d.sgF]=e.target.value;sync();}return}if(d.f==null)return;const t=S.session.ex[+d.e].sets[+d.s];t[d.f]=e.target.value;if(t.done)sync();else save();const s=S.session;if(s){const a=s.ex.flatMap(x=>x.sets),ready=a.filter(x=>num(x.reps)>0).length,v=a.filter(x=>num(x.reps)>0).reduce((m,x)=>m+(num(x.weight)>0?num(x.weight)*num(x.reps):0),0),lbl=$('#fr .mut');if(lbl)lbl.textContent=`${s.ex.length} bài · ${ready} set${v?' · '+Math.round(v).toLocaleString('vi-VN')+' kg':''}`}});
-$('#ss').addEventListener('toggle',e=>{const d=e.target.dataset;if(d.e!=null&&S.session)S.session.ex[+d.e].o=e.target.open},true);
+$('#ss').addEventListener('input',e=>{const d=e.target.dataset;if(d.sgE!=null){const x=S.session.ex[+d.sgE];if(x){x.supGoal=x.supGoal||{};x.supGoal[d.sgF]=e.target.value;sync();}return}if(d.wdE!=null){const wx=S.session.ex[+d.wdE];if(wx){wx.wd=wx.wd||{};wx.wd[d.wdF]=e.target.value;save()}return}if(d.f==null)return;const t=S.session.ex[+d.e].sets[+d.s];t[d.f]=e.target.value;if(t.done)sync();else save();const s=S.session;if(s){const a=s.ex.flatMap(x=>x.sets),ready=a.filter(x=>num(x.reps)>0).length,v=a.filter(x=>num(x.reps)>0).reduce((m,x)=>m+(num(x.weight)>0?num(x.weight)*num(x.reps):0),0),lbl=$('#fr .mut');if(lbl)lbl.textContent=`${s.ex.length} bài · ${ready} set${v?' · '+Math.round(v).toLocaleString('vi-VN')+' kg':''}`}});
+$('#ss').addEventListener('toggle',e=>{const d=e.target.dataset;if(!S.session)return;if(d.ge!=null){const gx=S.session.ex[+d.ge];if(gx)gx.go=e.target.open;return}if(d.e!=null)S.session.ex[+d.e].o=e.target.open},true);
 $('#ss').addEventListener('change',e=>{const el=e.target,d=el.dataset;if(!d.swDirect)return;const i=+d.e,j=+d.s,val=el.value,t=S.session.ex[i].sets[j];if(val==='__NEW__'){t.sw=true;rS();const inp=$(`[data-sw-in="${i}-${j}"]`);if(inp)inp.focus();return}t.name=val;t.sw=false;if(isRepOnly(val)){t.weight='';if(/nhảy\s*dây/i.test(val)&&!num(t.reps))t.reps=200}if(t.done)sync();else save();rS();toast('Đã đổi Set '+(j+1)+' sang “'+val+'”');});
 $('#wn').addEventListener('keydown',e=>{if(e.key==='Enter')SA('addex',$('#wn'),e)});
 const DEF_EX=['Squat','Bench Press','Deadlift','Nhảy dây','Hít đất','Kéo xà'];
@@ -519,8 +637,14 @@ function cmpBadge(nm,goal,curDate,curGid){
 }
 function rExDd(){const w=$('#ex-dd-wrap');if(!w)return;const wasOpen=w.querySelector('.exdd')?.open;w.innerHTML=`<details class="exdd"${wasOpen?' open':''}><summary>Chọn nhanh bài tập (${S.exercises.length})</summary><div class="exlist">`+(S.exercises.length?S.exercises.map((n,i)=>`<div class="exitem"><button type="button" class="expick" data-a="pickex" data-i="${i}">${esc(n)}</button><button type="button" class="x" data-a="delex" data-i="${i}" aria-label="Xoá bài khỏi danh sách">×</button></div>`).join(''):'<div class="mut" style="padding:10px 12px">Chưa có bài nào. Gõ tên bài bên dưới để thêm và lưu.</div>')+`</div></details>`;}
 rExDd();
-if($('#wfd'))$('#wfd').addEventListener('change',rWo);
-if($('#wfd-clr'))$('#wfd-clr').addEventListener('click',()=>{$('#wfd').value='';rWo()});
+if($('#wcal-btn'))$('#wcal-btn').addEventListener('click',()=>{wCalOpen=!wCalOpen;rWCal()});
+if($('#wfd-clr'))$('#wfd-clr').addEventListener('click',()=>{wfdVal='';rWo()});
+if($('#wcal'))$('#wcal').addEventListener('click',e=>{
+ const nav=e.target.closest('[data-cal-nav]');
+ if(nav){const[y,m]=wCalYM.split('-').map(Number);const d=new Date(y,m-1+(+nav.dataset.calNav),1);wCalYM=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;rWCal();return}
+ const day=e.target.closest('[data-cal-d]');
+ if(day){const ds=day.dataset.calD;wfdVal=(wfdVal===ds?'':ds);rWo()}
+});
 
 $('#bf').innerHTML=`<div><label>Ngày đo</label><input id="f-date" type="date" value="${T}"></div><div><label>Dáng người</label><input id="f-soma" placeholder="VD: Cân đối"></div>`+M.map(m=>`<div><label>${m[1]}${m[2]?' ('+m[2]+')':''}</label><input id="f-${m[0]}" type="number" step="0.1" inputmode="decimal"></div>`).join('');
 
