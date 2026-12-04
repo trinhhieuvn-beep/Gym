@@ -36,11 +36,10 @@
   <div class="c"><div class="row"><b>Xu hướng</b>
    <select id="hm"><option value="weight">Cân nặng (kg)</option><option value="bodyFat">Mỡ (%)</option><option value="muscle">Cơ (%)</option><option value="bodyWater">Nước (%)</option><option value="visceralFat">Mỡ nội tạng</option><option value="bmr">BMR (kcal)</option></select></div><div id="hc"></div></div>
   <div class="c" id="hg"></div>
-  <div class="c"><div class="row"><b>Buổi tập gần đây</b><button class="lnk" data-t="wo">Ghi buổi tập</button></div><div id="hr"></div></div>
  </section>
 
  <section class="tab" id="t-body">
-  <div class="c"><div class="row"><b id="bt">Lần đo mới nhất</b><span id="bs"></span></div><div class="mg" id="bm"></div></div>
+  <div class="c"><details id="bd-view"><summary class="row" style="margin-bottom:0"><span style="display:flex;align-items:center;gap:6px"><b id="bt">Lần đo mới nhất</b><span class="mut" id="bt-sub" style="font-weight:400"></span></span><span style="display:flex;align-items:center;gap:6px"><span id="bs"></span><span class="mut" id="bd-chev">▾</span></span></summary><div class="mg" id="bm" style="margin-top:10px"></div></details></div>
   <div class="c"><details id="bd"><summary>+ Thêm lần đo MovingLife</summary><div style="margin-top:10px"><label>Tải ảnh chụp báo cáo MovingLife để tự điền các chỉ số</label><input id="ml-img" type="file" accept="image/*" multiple hidden><button class="btn s" data-a="pick" style="width:100%">Chọn ảnh báo cáo</button><div class="mut" id="us" style="margin-top:6px"></div></div><div class="g2" id="bf" style="margin-top:10px"></div><div class="row" style="margin-top:10px"><button class="btn" data-a="saveml">Lưu lần đo</button></div></details></div>
   <div class="c" id="weigh-rem-card"></div>
   <div class="c"><b>Lịch sử đo</b><div id="bh"></div></div>
